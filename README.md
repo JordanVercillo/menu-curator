@@ -1,5 +1,17 @@
 # Menu Curator
 
+## Executive summary
+
+| | |
+|---|---|
+| **WHAT** | An app that suggests three dinners from what is already in your fridge, or from a photo of your grocery receipt. |
+| **WHY** | Recipe collections are sorted by cooking time, not by how people actually choose: cuisine, effort, healthy or indulgent, breakfast or dinner. The app adds those labels so it can match recipes to your mood and your fridge. |
+| **WHEN** | Built over eight weeks and finished in July 2026, as the final project of the University of Waterloo's *Foundations of Language Models* course. |
+| **WHO** | Designed and built solo by Jordan Vercillo, for home cooks deciding what to make tonight. |
+| **HOW** | A small AI model runs on one home computer, with no cloud costs. It was trained further on hand-checked examples, and every change was tested against 125 recipes labelled by hand. It now reads a dish's mood (healthy, indulgent or adventurous) correctly 76% of the time, up from 51%, and recognizes breakfast dishes 84% of the time, up from 44%. |
+
+## Overview
+
 Menu Curator answers "what's for dinner?" from what you already have. You type your fridge
 contents or photograph a grocery receipt, say what you feel like (time, complexity, cuisine,
 vibe, meal), and it returns three real recipes from a library of about 12,700, ranked by how
@@ -342,25 +354,6 @@ eval_outputs/
   week6_sweep.csv       Layer-2 gate sweep
 adapter/                terms, NOTICE and install steps for the released adapter
 ```
-
-## What I'd do next
-
-- **Re-score the served v4 adapter through Ollama on the full gold set.** The served v3 was
-  measured; v4 was measured on the transformers stack and spot-checked in the app.
-- **Broaden the reference corpus instead of lowering the gate.** Of 7 dishes whose names are
-  not in the corpus, only 1 cleared the gate. "Traditional Haggis" retrieved the right concept
-  (offal) at 0.399, and adding the corpus's own words ("offal, organ meats") moved it to 0.522.
-  Retrieval here matches vocabulary, not concepts, so each entry needs more aliases, proposed
-  by a teacher model and checked by hand. Per-category gates are the other option.
-- **Observability on the retrieval to inference handoff.** That is where a bad chunk produces a
-  confident wrong label with no error. Log similarity, the injected chunk and the relaxation
-  tier per request, and track the share of recommendations that needed relaxing.
-- **Measure what is currently unmeasured.** The chef's note voice and overall recommendation
-  quality have no eval yet; an LLM judge with a small human-graded calibration set is the
-  next step.
-- **Let the model drive relaxation.** The relaxation order is hard-coded; a `search_recipes()`
-  tool in a loop is the simplest agentic version.
-- **Swap in an openly licensed recipe source** so the repo runs end to end for anyone.
 
 ## Lessons
 
