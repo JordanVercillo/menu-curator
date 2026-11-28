@@ -1,0 +1,40 @@
+[project]
+name = "menu-curator"
+version = "4.1.0"
+description = "A local LLM menu curator: a LoRA-fine-tuned Gemma 2 2B recipe classifier, gated retrieval, receipt vision and a Streamlit app."
+license = "MIT"
+requires-python = ">=3.12, <3.13"
+dependencies = [
+    "accelerate>=1.13.0",
+    "bitsandbytes>=0.49.0",
+    "chromadb>=1.5.5",
+    "datasets>=4.8.5",
+    "ollama>=0.6.1",
+    "pandas>=3.0.1",
+    "peft>=0.19.1",
+    "pillow>=12.1.1",
+    "protobuf>=3.20.0,<4.0.0",
+    "pytest>=8.0.0",
+    "scikit-learn>=1.8.0",
+    "sentence-transformers>=5.3.0",
+    "streamlit>=1.40.0",
+    "torch>=2.11.0",
+    "transformers>=5.3.0",
+    "trl>=1.6.0",
+]
+
+# --- Local GPU (Week 5 LoRA) -------------------------------------------------
+# Source torch from the PyTorch CUDA 12.6 index so `uv run`/`uv sync` install
+# the GPU build (torch==2.11.0+cu126) instead of the default CPU wheel. The
+# cu126 index ships Linux wheels too, so Colab/Linux+CUDA still resolves; on a
+# CPU-only machine it would pull a larger wheel but still run.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform != 'darwin'" }]  # macOS takes the default PyPI wheel
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv]
+package = false  # an app, not a library: nothing to build

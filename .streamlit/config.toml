@@ -1,0 +1,14 @@
+# Streamlit config for the Menu Curator app.
+#
+# fileWatcherType = "none" is REQUIRED: the default "auto" watcher walks module
+# __path__ attributes on every rerun, and PyTorch's torch.classes raises when
+# inspected that way — which silently kills the Streamlit process on the first
+# interaction (a well-known Streamlit + torch/sentence-transformers issue). We
+# don't need hot-reload for a demo app, so turning the watcher off is the fix.
+[server]
+fileWatcherType = "none"
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false

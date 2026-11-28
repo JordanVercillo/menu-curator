@@ -1,0 +1,23 @@
+# Python and uv
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime state the app writes
+.chroma/
+.cache/
+logs/
+
+# Models: the adapter ships as a release asset, never in git
+adapters/
+*.gguf
+*.safetensors
+Modelfile*
+
+# Data: bring your own recipe CSVs and receipts (see the README)
+data/*.csv
+!data/week2_domain_pairs.csv
+data/sample_receipts/
+
+# Secrets
+.env

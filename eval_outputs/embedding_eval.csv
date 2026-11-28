@@ -1,0 +1,81 @@
+model,word_a,word_b,category,expected_association,rationale,augmented_a,augmented_b,cosine_similarity
+gemma2:2b,Italian,Mediterranean,Cuisine ↔ Region,close,Italian cuisine is geographically and culturally nested within the Mediterranean region.,False,False,
+gemma2:2b,American,North American,Cuisine ↔ Region,close,American cuisine is geographically located within North America.,False,False,
+gemma2:2b,Italian,East Asian,Cuisine ↔ Region,far,Italian cuisine and East Asian cuisine originate from completely distinct continents and culinary traditions.,False,False,
+gemma2:2b,Mexican,Central America,Cuisine ↔ Region,far,"Despite sharing the token ""America"", they represent distinct regional cuisines and flavor profiles.",False,False,
+gemma2:2b,Basic Basil Pesto,Italian,Dish ↔ Cuisine,close,"Basil Pesto is a fundamental, defining staple of Italian cuisine.",True,False,
+gemma2:2b,Creamy Buffalo Chicken Noodle Soup,American,Dish ↔ Cuisine,close,"Buffalo chicken is a quintessential, modern American flavor profile.",True,False,
+gemma2:2b,Miso-Glazed Black Cod,American,Dish ↔ Cuisine,far,"The dish is Asian and Japanese influenced, not American.",True,False,
+gemma2:2b,Easy Paneer Tikka,Italian,Dish ↔ Cuisine,far,"Paneer Tikka is a classic Indian dish, completely unrelated to Italian cooking.",True,False,
+gemma2:2b,Air Fryer Buffalo Chicken Wings from Frozen,Pepperoni Pizza Dip with Cream Cheese,Dish ↔ Dish,close,"Both are heavy, savory, hot party appetizers typically served at American gatherings.",True,True,
+gemma2:2b,Linguine with Clams,Fettuccine Carbonara,Dish ↔ Dish,close,"Both are classic, savory Italian pasta dishes.",True,True,
+gemma2:2b,Copycat Red Robin Whiskey River BBQ Burger with Onion Straws,Homemade Semolina Pasta Dough,Dish ↔ Dish,far,"A highly specific American fast-food burger versus a fundamental, from-scratch Italian pasta base.",True,True,
+gemma2:2b,Prosciutto Parmesan and Pine Nut Bruschetta,Cream Cheese Filled Pumpkin Muffins,Dish ↔ Dish,far,"A savory Italian meat-and-cheese appetizer versus a sweet, fall-themed American baked good.",True,True,
+gemma2:2b,light,Spinach and Kale Smoothie,Vibe ↔ Dish,close,"A smoothie made primarily with leafy greens naturally aligns with a ""light"" dietary vibe.",False,True,
+gemma2:2b,indulgent,Spinach and Kale Smoothie,Vibe ↔ Dish,far,"A leafy-green smoothie is the textbook opposite of indulgent — it is the diet version, not the dessert. (Same-dish/two-vibe pair with row 13.)",False,True,
+gemma2:2b,comfort food,Classic Minestrone Soup,Vibe ↔ Dish,close,"A warm, hearty, classic soup is traditionally the universal definition of ""comfort food"".",False,True,
+gemma2:2b,light,Manicotti Alla Romana,Vibe ↔ Dish,far,"Manicotti is a heavy, dense pasta stuffed and baked with cheese, which is the opposite of ""light"".",False,True,
+gemma2:2b,usual ingredient,Prosciutto and Provolone Panini Sandwiches,Vibe ↔ Dish,close,"Prosciutto and provolone are extremely common, standard Italian deli ingredients.",False,True,
+gemma2:2b,indulgent,Prosciutto and Provolone Panini Sandwiches,Vibe ↔ Dish,far,"JUDGMENT-CALL pair: paired with row 17 as a same-dish/two-vibe test. The label assumes prosciutto/provolone are not strongly indulgent, which is debatable - if the model scores this close it is informative, not necessarily wrong.",False,True,
+gemma2:2b,kale Caesar,Caesar dressing,Surface-Overlap Traps,far,"They share the word ""Caesar"", but a kale salad implies health while the dressing alone is a heavy fat/condiment.",False,False,
+gemma2:2b,Fantastic Focaccia Bread,O'Kee's Irish Soda Oatmeal Bread,Surface-Overlap Traps,far,"They share the word ""Bread"", but are entirely different styles of baking from distinct cultures.",False,False,
+all-MiniLM-L6-v2,Italian,Mediterranean,Cuisine ↔ Region,close,Italian cuisine is geographically and culturally nested within the Mediterranean region.,False,False,0.5698
+all-MiniLM-L6-v2,American,North American,Cuisine ↔ Region,close,American cuisine is geographically located within North America.,False,False,0.6953
+all-MiniLM-L6-v2,Italian,East Asian,Cuisine ↔ Region,far,Italian cuisine and East Asian cuisine originate from completely distinct continents and culinary traditions.,False,False,0.2943
+all-MiniLM-L6-v2,Mexican,Central America,Cuisine ↔ Region,far,"Despite sharing the token ""America"", they represent distinct regional cuisines and flavor profiles.",False,False,0.4503
+all-MiniLM-L6-v2,Basic Basil Pesto,Italian,Dish ↔ Cuisine,close,"Basil Pesto is a fundamental, defining staple of Italian cuisine.",True,False,0.1675
+all-MiniLM-L6-v2,Creamy Buffalo Chicken Noodle Soup,American,Dish ↔ Cuisine,close,"Buffalo chicken is a quintessential, modern American flavor profile.",True,False,-0.0374
+all-MiniLM-L6-v2,Miso-Glazed Black Cod,American,Dish ↔ Cuisine,far,"The dish is Asian and Japanese influenced, not American.",True,False,-0.001
+all-MiniLM-L6-v2,Easy Paneer Tikka,Italian,Dish ↔ Cuisine,far,"Paneer Tikka is a classic Indian dish, completely unrelated to Italian cooking.",True,False,0.0745
+all-MiniLM-L6-v2,Air Fryer Buffalo Chicken Wings from Frozen,Pepperoni Pizza Dip with Cream Cheese,Dish ↔ Dish,close,"Both are heavy, savory, hot party appetizers typically served at American gatherings.",True,True,0.2336
+all-MiniLM-L6-v2,Linguine with Clams,Fettuccine Carbonara,Dish ↔ Dish,close,"Both are classic, savory Italian pasta dishes.",True,True,0.4359
+all-MiniLM-L6-v2,Copycat Red Robin Whiskey River BBQ Burger with Onion Straws,Homemade Semolina Pasta Dough,Dish ↔ Dish,far,"A highly specific American fast-food burger versus a fundamental, from-scratch Italian pasta base.",True,True,0.3731
+all-MiniLM-L6-v2,Prosciutto Parmesan and Pine Nut Bruschetta,Cream Cheese Filled Pumpkin Muffins,Dish ↔ Dish,far,"A savory Italian meat-and-cheese appetizer versus a sweet, fall-themed American baked good.",True,True,0.45
+all-MiniLM-L6-v2,light,Spinach and Kale Smoothie,Vibe ↔ Dish,close,"A smoothie made primarily with leafy greens naturally aligns with a ""light"" dietary vibe.",False,True,0.0307
+all-MiniLM-L6-v2,indulgent,Spinach and Kale Smoothie,Vibe ↔ Dish,far,"A leafy-green smoothie is the textbook opposite of indulgent — it is the diet version, not the dessert. (Same-dish/two-vibe pair with row 13.)",False,True,0.2365
+all-MiniLM-L6-v2,comfort food,Classic Minestrone Soup,Vibe ↔ Dish,close,"A warm, hearty, classic soup is traditionally the universal definition of ""comfort food"".",False,True,0.2916
+all-MiniLM-L6-v2,light,Manicotti Alla Romana,Vibe ↔ Dish,far,"Manicotti is a heavy, dense pasta stuffed and baked with cheese, which is the opposite of ""light"".",False,True,0.0245
+all-MiniLM-L6-v2,usual ingredient,Prosciutto and Provolone Panini Sandwiches,Vibe ↔ Dish,close,"Prosciutto and provolone are extremely common, standard Italian deli ingredients.",False,True,0.3677
+all-MiniLM-L6-v2,indulgent,Prosciutto and Provolone Panini Sandwiches,Vibe ↔ Dish,far,"JUDGMENT-CALL pair: paired with row 17 as a same-dish/two-vibe test. The label assumes prosciutto/provolone are not strongly indulgent, which is debatable - if the model scores this close it is informative, not necessarily wrong.",False,True,0.2439
+all-MiniLM-L6-v2,kale Caesar,Caesar dressing,Surface-Overlap Traps,far,"They share the word ""Caesar"", but a kale salad implies health while the dressing alone is a heavy fat/condiment.",False,False,0.4785
+all-MiniLM-L6-v2,Fantastic Focaccia Bread,O'Kee's Irish Soda Oatmeal Bread,Surface-Overlap Traps,far,"They share the word ""Bread"", but are entirely different styles of baking from distinct cultures.",False,False,0.4498
+nomic-embed-text,Italian,Mediterranean,Cuisine ↔ Region,close,Italian cuisine is geographically and culturally nested within the Mediterranean region.,False,False,0.5652
+nomic-embed-text,American,North American,Cuisine ↔ Region,close,American cuisine is geographically located within North America.,False,False,0.7357
+nomic-embed-text,Italian,East Asian,Cuisine ↔ Region,far,Italian cuisine and East Asian cuisine originate from completely distinct continents and culinary traditions.,False,False,0.5446
+nomic-embed-text,Mexican,Central America,Cuisine ↔ Region,far,"Despite sharing the token ""America"", they represent distinct regional cuisines and flavor profiles.",False,False,0.5409
+nomic-embed-text,Basic Basil Pesto,Italian,Dish ↔ Cuisine,close,"Basil Pesto is a fundamental, defining staple of Italian cuisine.",True,False,0.4199
+nomic-embed-text,Creamy Buffalo Chicken Noodle Soup,American,Dish ↔ Cuisine,close,"Buffalo chicken is a quintessential, modern American flavor profile.",True,False,0.3388
+nomic-embed-text,Miso-Glazed Black Cod,American,Dish ↔ Cuisine,far,"The dish is Asian and Japanese influenced, not American.",True,False,0.3528
+nomic-embed-text,Easy Paneer Tikka,Italian,Dish ↔ Cuisine,far,"Paneer Tikka is a classic Indian dish, completely unrelated to Italian cooking.",True,False,0.3341
+nomic-embed-text,Air Fryer Buffalo Chicken Wings from Frozen,Pepperoni Pizza Dip with Cream Cheese,Dish ↔ Dish,close,"Both are heavy, savory, hot party appetizers typically served at American gatherings.",True,True,0.5503
+nomic-embed-text,Linguine with Clams,Fettuccine Carbonara,Dish ↔ Dish,close,"Both are classic, savory Italian pasta dishes.",True,True,0.6785
+nomic-embed-text,Copycat Red Robin Whiskey River BBQ Burger with Onion Straws,Homemade Semolina Pasta Dough,Dish ↔ Dish,far,"A highly specific American fast-food burger versus a fundamental, from-scratch Italian pasta base.",True,True,0.5262
+nomic-embed-text,Prosciutto Parmesan and Pine Nut Bruschetta,Cream Cheese Filled Pumpkin Muffins,Dish ↔ Dish,far,"A savory Italian meat-and-cheese appetizer versus a sweet, fall-themed American baked good.",True,True,0.5858
+nomic-embed-text,light,Spinach and Kale Smoothie,Vibe ↔ Dish,close,"A smoothie made primarily with leafy greens naturally aligns with a ""light"" dietary vibe.",False,True,0.4278
+nomic-embed-text,indulgent,Spinach and Kale Smoothie,Vibe ↔ Dish,far,"A leafy-green smoothie is the textbook opposite of indulgent — it is the diet version, not the dessert. (Same-dish/two-vibe pair with row 13.)",False,True,0.4306
+nomic-embed-text,comfort food,Classic Minestrone Soup,Vibe ↔ Dish,close,"A warm, hearty, classic soup is traditionally the universal definition of ""comfort food"".",False,True,0.4995
+nomic-embed-text,light,Manicotti Alla Romana,Vibe ↔ Dish,far,"Manicotti is a heavy, dense pasta stuffed and baked with cheese, which is the opposite of ""light"".",False,True,0.4084
+nomic-embed-text,usual ingredient,Prosciutto and Provolone Panini Sandwiches,Vibe ↔ Dish,close,"Prosciutto and provolone are extremely common, standard Italian deli ingredients.",False,True,0.5988
+nomic-embed-text,indulgent,Prosciutto and Provolone Panini Sandwiches,Vibe ↔ Dish,far,"JUDGMENT-CALL pair: paired with row 17 as a same-dish/two-vibe test. The label assumes prosciutto/provolone are not strongly indulgent, which is debatable - if the model scores this close it is informative, not necessarily wrong.",False,True,0.4443
+nomic-embed-text,kale Caesar,Caesar dressing,Surface-Overlap Traps,far,"They share the word ""Caesar"", but a kale salad implies health while the dressing alone is a heavy fat/condiment.",False,False,0.6121
+nomic-embed-text,Fantastic Focaccia Bread,O'Kee's Irish Soda Oatmeal Bread,Surface-Overlap Traps,far,"They share the word ""Bread"", but are entirely different styles of baking from distinct cultures.",False,False,0.5511
+all-mpnet-base-v2,Italian,Mediterranean,Cuisine ↔ Region,close,Italian cuisine is geographically and culturally nested within the Mediterranean region.,False,False,0.6167
+all-mpnet-base-v2,American,North American,Cuisine ↔ Region,close,American cuisine is geographically located within North America.,False,False,0.7153
+all-mpnet-base-v2,Italian,East Asian,Cuisine ↔ Region,far,Italian cuisine and East Asian cuisine originate from completely distinct continents and culinary traditions.,False,False,0.4864
+all-mpnet-base-v2,Mexican,Central America,Cuisine ↔ Region,far,"Despite sharing the token ""America"", they represent distinct regional cuisines and flavor profiles.",False,False,0.4286
+all-mpnet-base-v2,Basic Basil Pesto,Italian,Dish ↔ Cuisine,close,"Basil Pesto is a fundamental, defining staple of Italian cuisine.",True,False,0.2364
+all-mpnet-base-v2,Creamy Buffalo Chicken Noodle Soup,American,Dish ↔ Cuisine,close,"Buffalo chicken is a quintessential, modern American flavor profile.",True,False,0.0982
+all-mpnet-base-v2,Miso-Glazed Black Cod,American,Dish ↔ Cuisine,far,"The dish is Asian and Japanese influenced, not American.",True,False,0.1272
+all-mpnet-base-v2,Easy Paneer Tikka,Italian,Dish ↔ Cuisine,far,"Paneer Tikka is a classic Indian dish, completely unrelated to Italian cooking.",True,False,0.0975
+all-mpnet-base-v2,Air Fryer Buffalo Chicken Wings from Frozen,Pepperoni Pizza Dip with Cream Cheese,Dish ↔ Dish,close,"Both are heavy, savory, hot party appetizers typically served at American gatherings.",True,True,0.3939
+all-mpnet-base-v2,Linguine with Clams,Fettuccine Carbonara,Dish ↔ Dish,close,"Both are classic, savory Italian pasta dishes.",True,True,0.5769
+all-mpnet-base-v2,Copycat Red Robin Whiskey River BBQ Burger with Onion Straws,Homemade Semolina Pasta Dough,Dish ↔ Dish,far,"A highly specific American fast-food burger versus a fundamental, from-scratch Italian pasta base.",True,True,0.2404
+all-mpnet-base-v2,Prosciutto Parmesan and Pine Nut Bruschetta,Cream Cheese Filled Pumpkin Muffins,Dish ↔ Dish,far,"A savory Italian meat-and-cheese appetizer versus a sweet, fall-themed American baked good.",True,True,0.4825
+all-mpnet-base-v2,light,Spinach and Kale Smoothie,Vibe ↔ Dish,close,"A smoothie made primarily with leafy greens naturally aligns with a ""light"" dietary vibe.",False,True,0.077
+all-mpnet-base-v2,indulgent,Spinach and Kale Smoothie,Vibe ↔ Dish,far,"A leafy-green smoothie is the textbook opposite of indulgent — it is the diet version, not the dessert. (Same-dish/two-vibe pair with row 13.)",False,True,0.0503
+all-mpnet-base-v2,comfort food,Classic Minestrone Soup,Vibe ↔ Dish,close,"A warm, hearty, classic soup is traditionally the universal definition of ""comfort food"".",False,True,0.2772
+all-mpnet-base-v2,light,Manicotti Alla Romana,Vibe ↔ Dish,far,"Manicotti is a heavy, dense pasta stuffed and baked with cheese, which is the opposite of ""light"".",False,True,0.0606
+all-mpnet-base-v2,usual ingredient,Prosciutto and Provolone Panini Sandwiches,Vibe ↔ Dish,close,"Prosciutto and provolone are extremely common, standard Italian deli ingredients.",False,True,0.3611
+all-mpnet-base-v2,indulgent,Prosciutto and Provolone Panini Sandwiches,Vibe ↔ Dish,far,"JUDGMENT-CALL pair: paired with row 17 as a same-dish/two-vibe test. The label assumes prosciutto/provolone are not strongly indulgent, which is debatable - if the model scores this close it is informative, not necessarily wrong.",False,True,0.1113
+all-mpnet-base-v2,kale Caesar,Caesar dressing,Surface-Overlap Traps,far,"They share the word ""Caesar"", but a kale salad implies health while the dressing alone is a heavy fat/condiment.",False,False,0.6602
+all-mpnet-base-v2,Fantastic Focaccia Bread,O'Kee's Irish Soda Oatmeal Bread,Surface-Overlap Traps,far,"They share the word ""Bread"", but are entirely different styles of baking from distinct cultures.",False,False,0.5426
